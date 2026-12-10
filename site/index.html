@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#26282a" />
+    <title>壤境 · 地表实验室</title>
+    <link rel="icon" href="./icon.svg" />
+    <script type="module" crossorigin src="./assets/index-DVYW0Y8k.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZqqlE1U.css">
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./"><img src="./icon.svg" alt="" /><span>壤境</span></a>
+      <span class="brand-en">SOIL FIELD STATION</span>
+      <div class="mast-actions">
+        <details class="head-menu" name="field-menu"><summary>项目</summary>
+          <div class="head-pop" id="project-files"></div>
+        </details>
+        <details class="head-menu" name="field-menu"><summary>声音</summary>
+          <div class="head-pop" id="audio-controls">
+            <label>背景音乐<input type="checkbox" id="audio-music" checked></label>
+            <label>工具音效<input type="checkbox" id="audio-effects" checked></label>
+            <label>全部静音<input type="checkbox" id="audio-mute"></label>
+            <label for="audio-volume">总音量</label><input type="range" id="audio-volume" min="0" max="100" value="32">
+          </div>
+        </details>
+      </div>
+      <a class="manual" href="./model.html" target="_blank" rel="noopener">模型手册 ↗</a>
+    </header>
+    <main class="studio">
+      <section class="stage" aria-label="三维交互工作区">
+        <div class="scene">
+          <div id="viewport" aria-label="三维土岛交互区"></div>
+          <div class="scene-heading">
+            <span class="eyebrow"><i></i> TERRAIN LABORATORY</span>
+            <h1>地表实验室</h1>
+            <p id="plot-size"></p>
+          </div>
+          <div class="view-top">
+            <button id="sidebar-toggle" aria-controls="inspector" aria-expanded="true" type="button">
+              收起面板
+            </button>
+          </div>
+          <div class="scene-bottom">
+            <div class="legend-wrap">
+              <div class="layers" id="layers" aria-label="观测图层"></div>
+              <div id="legend" hidden></div>
+            </div>
+            <div class="view-actions">
+              <select id="quality" aria-label="渲染画质">
+                <option value="low">低画质</option>
+                <option value="medium">中画质</option>
+                <option value="high">高画质</option></select
+              ><button id="home" aria-label="复位视角" title="复位视角"></button>
+            </div>
+          </div>
+        </div>
+        <div class="reading">
+          <div id="probe" class="probe"></div>
+          <span id="performance" title="渲染帧率"></span>
+        </div>
+        <div class="transport">
+          <div class="clock"><small>模拟时间</small><output id="clock">00:00:00</output></div>
+          <button id="play" aria-label="播放控制"></button
+          ><button id="single" aria-label="前进一步" title="前进一步"></button>
+          <select id="speed" aria-label="模拟速度"></select>
+          <div class="split"></div>
+          <button id="undo" title="撤销上一笔，并暂停到施作前" disabled></button>
+          <button id="redo" title="重做上一笔" disabled>重做</button
+          ><button id="reset" title="重置当前实验" aria-label="重置当前实验"></button>
+          <span id="gesture"></span>
+        </div>
+      </section>
+      <aside id="inspector" class="inspector">
+        <div class="ins-head">
+          <span class="eyebrow">FIELD CONTROLS</span>
+          <h2>实验控制台</h2>
+        </div>
+        <nav class="param-tabs" aria-label="设置分组">
+          <button data-pane="edit" aria-pressed="true">地表编辑</button
+          ><button data-pane="soil" aria-pressed="false">样地设置</button
+          ><button data-pane="weather" aria-pressed="false">环境水文</button
+          ><button data-pane="plants" aria-pressed="false">景观管理</button>
+        </nav>
+        <div class="scroll-area">
+          <div id="pane-edit" class="pane">
+            <section>
+              <div class="group-heading">
+                <h3>铺设材料</h3>
+                <span>局部放置</span>
+              </div>
+              <div id="materials" class="materials"></div>
+            </section>
+            <section>
+              <div class="group-heading"><h3>地表工具</h3></div>
+              <div id="tools" class="tool-grid" aria-label="地表工具"></div>
+              <p class="hint" id="tool-hint"></p>
+            </section>
+            <section>
+              <div class="group-heading"><h3>笔刷设置</h3></div>
+              <div id="brush"></div>
+            </section>
+          </div>
+          <div id="pane-soil" class="pane" hidden>
+            <section>
+              <div class="group-heading">
+                <h3>岛屿地形</h3>
+                <span>米</span>
+              </div>
+              <div id="dimensions"></div>
+              <details class="strata-config">
+                <summary>地质剖面 · 五层</summary>
+                <div id="strata-editor"></div>
+              </details>
+            </section>
+            <section>
+              <div class="group-heading">
+                <h3>初始土样</h3>
+                <select id="preset" aria-label="整场土壤预设"></select>
+              </div>
+              <div class="group-heading small"><span>矿物组成</span><span>Σ 100%</span></div>
+              <div class="mineral-bar"><i></i><i></i><i></i></div>
+              <div id="minerals"></div>
+              <div id="initial"></div>
+            </section>
+            <div class="apply-area">
+              <p class="hint" id="draft-status"></p>
+              <button id="apply" class="primary"></button>
+            </div>
+          </div>
+          <div id="pane-plants" class="pane" hidden></div>
+          <div id="pane-weather" class="pane" hidden>
+            <section>
+              <div class="group-heading">
+                <h3>水文参数</h3>
+                <span>实时生效</span>
+              </div>
+              <div id="environment"></div>
+              <div id="hydro-debug" class="hint" aria-live="off"></div>
+            </section>
+            <section>
+              <div class="group-heading"><h3>实验收支</h3></div>
+              <dl class="ledger">
+                <div>
+                  <dt>雨水、浇水与铺料带水</dt>
+                  <dd id="inflow"></dd>
+                </div>
+                <div>
+                  <dt>蒸发与风干</dt>
+                  <dd id="loss"></dd>
+                </div>
+                <div>
+                  <dt>底部排水</dt>
+                  <dd id="outflow"></dd>
+                </div>
+                <div>
+                  <dt>海岸径流</dt>
+                  <dd id="coast-out"></dd>
+                </div>
+                <div>
+                  <dt>外加固体</dt>
+                  <dd id="imported"></dd>
+                </div>
+                <div>
+                  <dt>待回填松土</dt>
+                  <dd id="spoil"></dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
